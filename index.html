@@ -1,1059 +1,413 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cheng-An Hsieh | Homepage</title>
-    <style>
-        /* Variables */
-        :root {
-            --primary-color: #2c3050;
-            --secondary-color: #bca9ec;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
-            --transition: all 0.3s ease;
-            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            --border-radius: 4px;
-        }
-
-        /* Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f5f5f5;
-        }
-
-        a {
-            text-decoration: none;
-            color: var(--secondary-color);
-            transition: var(--transition);
-        }
-
-        a:hover {
-            color: var(--accent-color);
-        }
-
-        h1,
-        h2,
-        h3,
-        h4 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-
-        .btn {
-            display: inline-block;
-            background: var(--secondary-color);
-            color: white;
-            padding: 0.7rem 1.5rem;
-            border: none;
-            border-radius: var(--border-radius);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn:hover {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        /* Header */
-        header {
-            background-color: var(--light-color);
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        .logo span {
-            color: var(--secondary-color);
-        }
-
-        /* Navigation */
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            position: relative;
-        }
-
-        nav ul li a {
-            display: block;
-            padding: 1rem;
-            color: var(--primary-color);
-            font-weight: 500;
-        }
-
-        nav ul li a:hover {
-            color: var(--secondary-color);
-        }
-
-        /* Dropdown */
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background-color: white;
-            min-width: 200px;
-            box-shadow: var(--shadow);
-            z-index: 1;
-            border-radius: var(--border-radius);
-        }
-
-        .dropdown-content a {
-            padding: 1rem;
-            display: block;
-            color: var(--primary-color);
-        }
-
-        .dropdown-content a:hover {
-            background-color: var(--light-color);
-        }
-
-        .dropdown:hover .dropdown-content {
-            display: block;
-        }
-
-        /* Mobile Navigation */
-        .menu-toggle {
-            display: none;
-            cursor: pointer;
-            font-size: 1.5rem;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('/api/placeholder/1200/500') center/cover no-repeat;
-            color: white;
-            text-align: center;
-            padding: 4rem 0;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            color: white;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 2rem auto;
-        }
-
-        /* About Section */
-        .about {
-            padding: 4rem 0;
-            background-color: white;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        .about-image {
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-        }
-
-        .about-image img {
-            width: 100%;
-            display: block;
-        }
-
-        .about-text h2 {
-            margin-bottom: 1.5rem;
-        }
-
-        .about-text .meta {
-            color: #666;
-            font-style: italic;
-            margin-top: 1rem;
-            /* Add space above the meta text */
-            margin-bottom: 1.5rem;
-            /* Add space below the meta text */
-        }
-
-
-        .social-links {
-            margin-top: 1.5rem;
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: var(--light-color);
-            border-radius: 50%;
-            color: var(--primary-color);
-            transition: var(--transition);
-        }
-
-        .social-links a:hover {
-            background-color: var(--secondary-color);
-            color: white;
-        }
-
-        /* Research Projects */
-        .research {
-            padding: 4rem 0;
-            background-color: var(--light-color);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .research-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .research-card {
-            background-color: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            transition: var(--transition);
-        }
-
-        .research-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .research-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .research-content {
-            padding: 1.5rem;
-        }
-
-        .research-content h3 {
-            margin-bottom: 0.5rem;
-        }
-
-        .research-content p {
-            margin-bottom: 1rem;
-            color: #666;
-        }
-
-        /* Publications */
-        .publications {
-            padding: 4rem 0;
-            background-color: white;
-        }
-
-        .publication-list {
-            display: grid;
-            gap: 1.5rem;
-        }
-
-        .publication-item {
-            padding: 1.5rem;
-            background-color: var(--light-color);
-            border-radius: var(--border-radius);
-            transition: var(--transition);
-        }
-
-        .publication-item:hover {
-            box-shadow: var(--shadow);
-        }
-
-        .publication-title {
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        .publication-authors {
-            font-style: italic;
-            margin-bottom: 0.5rem;
-            color: #666;
-        }
-
-        .publication-journal {
-            margin-bottom: 0.5rem;
-            color: #666;
-        }
-
-        .publication-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 0.5rem;
-        }
-
-        .publication-links a {
-            font-size: 0.9rem;
-        }
-
-        /* Activities */
-        .activities {
-            padding: 4rem 0;
-            background-color: var(--light-color);
-        }
-
-        .activities-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .activity-card {
-            background-color: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            padding: 1.5rem;
-            transition: var(--transition);
-            display: flex;
-            /* Use Flexbox */
-            flex-direction: column;
-            /* Arrange items vertically */
-        }
-
-        .activity-card .btn {
-            margin-top: auto;
-            /* Push button to the bottom */
-            align-self: flex-start;
-            /* Keep button left-aligned */
-        }
-
-        .activity-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .activity-card h3 {
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .activity-card h3 i {
-            color: var(--secondary-color);
-        }
-
-        .activity-card ul {
-            list-style-position: inside;
-            margin-top: 1rem;
-        }
-
-        .activity-card ul li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 4rem 0;
-            background-color: white;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .contact-info {
-            display: grid;
-            gap: 1rem;
-        }
-
-        .contact-item {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .contact-item i {
-            width: 40px;
-            height: 40px;
-            background-color: var(--light-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            color: var(--secondary-color);
-        }
-
-        .contact-form {
-            display: grid;
-            gap: 1rem;
-        }
-
-        .form-group {
-            display: grid;
-            gap: 0.5rem;
-        }
-
-        .form-group label {
-            font-weight: 500;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            padding: 0.8rem;
-            border: 1px solid #ddd;
-            border-radius: var(--border-radius);
-            width: 100%;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-        }
-
-        .footer-content {
-            display: grid;
-            gap: 1rem;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin: 1rem 0;
-        }
-
-        .footer-links a {
-            color: var(--light-color);
-        }
-
-        .footer-links a:hover {
-            color: var(--secondary-color);
-        }
-
-        /* Media Queries */
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
-
-            nav ul {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: white;
-                box-shadow: var(--shadow);
-            }
-
-            nav ul.show {
-                display: flex;
-            }
-
-            .dropdown-content {
-                position: static;
-                box-shadow: none;
-                background-color: var(--light-color);
-            }
-
-            .about-grid,
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cheng-An Hsieh | Planetary Atmospheres &amp; Exoplanets</title>
+    <meta name="description" content="Cheng-An Hsieh is an undergraduate researcher at National Taiwan University studying planetary atmospheric chemistry, thermal structure, and atmospheric escape through physical modeling and observations.">
+    <meta name="author" content="Cheng-An Hsieh">
+    <meta name="keywords" content="Cheng-An Hsieh, planetary atmospheres, atmospheric chemistry, exoplanets, Venus, WASP-193 b, WASP-33 b, atmospheric escape, sulfur shoreline, National Taiwan University">
+    <link rel="canonical" href="https://didymos65803.github.io/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cheng-An Hsieh | Planetary Atmospheres &amp; Exoplanets">
+    <meta property="og:description" content="Research in planetary atmospheric chemistry, thermal structure, and atmospheric escape through physical modeling and observations.">
+    <meta property="og:url" content="https://didymos65803.github.io/">
+    <meta property="og:image" content="https://didymos65803.github.io/images/IMG_5298.jpeg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#f7f4fc">
+    <script src="site.js" defer></script>
 </head>
-
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo"> Cheng An <span>Hsieh</span></div>
-                <div class="menu-toggle">
-                    <i>☰</i>
-                </div>
-                <nav>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li class="dropdown">
-                            <a href="#research">Research</a>
-                            <div class="dropdown-content">
-                                <a href="#blackhole">AGN</a>
-                                <a href="#binary-asteroids">Binary Asteroids</a>
-                                <a href="#venus">Venus</a>
-                                <a href="#exoplanet">Exoplanet WASP-193b</a>
-                            </div>
-                        </li>
-                        <li class="dropdown">
-                            <a href="#publications">Publications</a>
-                            <div class="dropdown-content">
-                                <a href="#papers">Papers</a>
-                                <a href="#posters">Posters</a>
-                                <a href="#posters">Presentations</a>
-                                <a href="presentations.html">All Presentations</a>
-                            </div>
-                        </li>
-                        <li class="dropdown">
-                            <a href="#activities">Activities</a>
-                            <div class="dropdown-content">
-                                <a href="#science-comm">Science Communication</a>
-                                <a href="#clubs">Astronomy Clubs</a>
-                                <a href="#projects">Special Projects</a>
-                            </div>
-                        </li>
-                        <li><a href="#awards">Awards</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                        <li><a href="Cheng_An_CV.pdf">CV</a></li>
-                        <li><a href="https://didymos65803.github.io/blog/">Blog</a></li>
-                    </ul>
-                </nav>
-            </div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#home" aria-label="Cheng-An Hsieh, home">
+                <span>Cheng-An <strong>Hsieh</strong></span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Toggle navigation">
+                <span aria-hidden="true"></span>
+            </button>
+
+            <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+                <a href="#research">Research</a>
+                <a href="#outputs">Publications</a>
+                <a href="#outreach">Outreach</a>
+                <a href="presentations.html">Talks &amp; presentations</a>
+                <a href="#contact">Contact</a>
+                <a href="https://didymos65803.github.io/blog/">Blog</a>
+                <a class="nav-utility" href="Cheng_An_CV.pdf">CV</a>
+            </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <h1> Cheng An Hsieh</h1>
-            <p>Astronomy | Science Communication | Writing</p>
-            <a href="#contact" class="btn">Get in Touch</a>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="about-grid">
-                <div class="about-image">
-                    <img src="images/IMG_5298.jpeg" alt="Cheng An Hsieh">
+    <main id="main-content">
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-copy" data-reveal>
+                    <p class="kicker">Undergraduate researcher · National Taiwan University</p>
+                    <h1 id="hero-title">Cheng-An Hsieh</h1>
+                    <p class="hero-field">Planetary atmospheres &amp; exoplanets</p>
+                    <div class="hero-education" aria-label="Education and research appointment">
+                        <div class="hero-education__item">
+                            <span class="hero-education__year">2023–2027</span>
+                            <p><strong>B.S. in Physics</strong><span>National Taiwan University · expected June 2027</span></p>
+                        </div>
+                        <div class="hero-education__item">
+                            <span class="hero-education__year">2025–2027</span>
+                            <p><strong>Undergraduate Research Assistant</strong><span><a href="https://www.asiaa.sinica.edu.tw/">Academia Sinica Institute of Astronomy and Astrophysics (ASIAA)</a> · PI: <a href="https://www.asiaa.sinica.edu.tw/people/cv.php?i=smtsai">Shang-Min Tsai</a></span></p>
+                        </div>
+                    </div>
+                    <p class="hero-lede">My research focuses on how planetary environments shape atmospheric chemistry, thermal structure, and escape, and how these processes can be reconstructed from observations through physical modeling. I connect simulations and observations in both directions: models predict measurable signatures, while observations test those predictions and reveal missing physics. By studying planets across the broad range of conditions found in exoplanetary systems, I aim to understand the physical processes of planetary atmospheric evolution and apply this framework to understand how Solar System planets reached their present states.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#research">Explore research</a>
+                        <a class="button button--ghost" href="Cheng_An_CV.pdf">View CV</a>
+                    </div>
+                    <nav class="hero-profile-links" aria-label="Professional profiles">
+                        <a href="https://www.linkedin.com/in/cheng-an-hsieh-0412b1365">LinkedIn</a>
+                        <a href="https://github.com/Didymos65803">GitHub</a>
+                        <a href="https://x.com/didymos65803">Twitter</a>
+                    </nav>
                 </div>
-                <div class="about-text">
-                    <h2>About Me</h2>
-                    <p>I am an undergraduate student at National Taiwan University with broad research interests,
-                        primarily focused on astronomical data analysis and Planetary Science.</p>
-                    <p>As a Founder of Hoshiko Plan (NGO for STEM education) and member of astronomy club, I am
-                        passionate about science communication. </p>
-                    <div class="meta">Lighting up the starry sky in the dark of night.</div>
 
-                    <div class="social-links">
-                        <a href="https://github.com/Didymos65803" title="GitHub"><img src="images/github.svg"
-                                alt="GitHub" width="24" height="24"></a>
-                        <a href="https://www.facebook.com/andy.hsieh.1460/" title="Facebook"><img
-                                src="images/facebook.png" alt="Facebook" width="24" height="24"></a>
-                        <a href="https://www.instagram.com/andy._.0915/" title="Instagram"><img
-                                src="images/instagram.png" alt="Instagram" width="24" height="24"></a>
-                        <a href="https://x.com/didymos65803" title="Twitter"><img src="images/twitter.png" alt="Twitter"
-                                width="24" height="24"></a>
-
-
+                <div class="hero-portrait" data-reveal data-reveal-delay="1">
+                    <div class="portrait-frame">
+                        <img src="images/IMG_5298.jpeg" alt="Portrait of Cheng-An Hsieh" width="1710" height="1710">
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Research Projects -->
-    <section id="research" class="research">
-        <div class="container">
-            <div class="section-title">
-                <h2>Education</h2>
-                <ul style="text-align: left; max-width: 800px; margin: 0 auto;">
-                    <li><strong>National Taiwan University</strong>, Undergraduate in Department of Physics (Sep. 2023 -
-                        Jun. 2027 Expected)</li>
-                    <li>Double major in Data Science and Applications in Planetary Science (Sep. 2024 - Jun. 2027
-                        Expected)</li>
-
-                </ul>
-
-            </div>
-
-            <div class="section-title">
-                <h2>Research Projects</h2>
-            </div>
-            <div class="research-grid">
-
-
-
-                <!-- Project 3 -->
-                <div id="venus" class="research-card">
-                    <img src="images/venus.png" alt="Venus Atmosphere" width="60%" height="60%">
-                    <div class="research-content">
-                        <h3>Atmospheric Dynamics on Venus</h3>
-                        <p>Developed a 2D chemical transport model (CTM) and coupled the dynamics and photochemistry to
-                            simulate the D/H vertical profile on Venus atmosphere. (Caltech, Advisor: Yuk L. Yung)</p>
-                        <p>image credit: NASA</p>
-                        <!--a href="#" class="btn">Learn More</a-->
-                    </div>
-                </div>
-
-                <!-- Project 4 -->
-                <div id="exoplanet" class="research-card">
-                    <img src="images/193B.png" alt="Exoplanet WASP-193b" width="60%" height="60%">
-                    <div class="research-content">
-                        <h3>Atmospheric Chemistry of WASP-193b</h3>
-                        <p>Simulated the ultra-low density exoplanet's vertical chemical profile using the VULCAN code
-                            to predict unique observational signatures for JWST. (ASIAA, Advisor: Shang-Min Tsai)</p>
-                        <p>image credit: NASA</p>
-                        <!--a href="#" class="btn">Learn More</a-->
-                    </div>
-                </div>
-
-                <!-- Project 1 -->
-                <div id="blackhole" class="research-card">
-                    <img src="images/IMG_2271.jpg" alt="AGN" width="60%" height="60%">
-                    <div class="research-content">
-                        <h3>Inferring Obscured Cosmic Black Hole Accretion History</h3>
-                        <p>Using data from the JWST/MIRI CEERS Survey to study black hole accretion history of obscured
-                            active galactic nuclei (AGNs). (Advisor: Tomotsugu Goto)</p>
-                        <!--a href="#" class="btn">Learn More</a-->
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div id="binary-asteroids" class="research-card">
-                    <img src="images/IMG_binary.jpeg" alt="Binary Asteroids" width="60%" height="60%">
-                    <div class="research-content">
-                        <h3>Identifying Binary Asteroids Using Machine Learning</h3>
-                        <p>Developing machine learning approaches to identify binary asteroids from lightcurve data in
-                            the FOSSIL survey. (Advisor: Chan-Kao Chang)</p>
-                        <!--a href="#" class="btn">Learn More</a-->
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Publications Section -->
-    <section id="publications" class="publications">
-        <div class="container">
-            <div class="section-title">
-                <h2>Publications & Presentations</h2>
-
-            </div>
-
-            <!-- Papers -->
-            <h3 id="papers">Publications</h3>
-            <div class="publication-list">
-                <div class="publication-item">
-                    <div class="publication-title">The Influence of Transport on Chemistry in the Middle Atmosphere of
-                        Venus</div>
-                    <div class="publication-authors"><strong>C.A. Hsieh</strong>, T.J. Liao, F.P. Mills, C.D. Parkinson,
-                        Y.L. Yung</div>
-                    <div class="publication-journal">AGU Fall Meeting (2025)</div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title">Obscured Cosmic Black Hole Accretion History from AGN Found by
-                        JWST/MIRI CEERS Survey</div>
-                    <div class="publication-authors"><strong>C.A. Hsieh</strong>, T. Goto, C.T. Ling, S.J. Kim, T.
-                        Hashimoto, C.C. Chien, Y.A. Chen</div>
-                    <div class="publication-journal">Publications of the Astronomical Society of Australia (2025)</div>
-                    <div class="publication-links">
-                        <a
-                            href="https://www.cambridge.org/core/journals/publications-of-the-astronomical-society-of-australia/article/inferring-obscured-cosmic-black-hole-accretion-history-from-agn-found-by-jwstmiri-ceers-survey/9D3050203FECEED06361BFAAF6A76E1C">PASA</a>
-                        <a href="https://arxiv.org/abs/2505.24308">arXiv</a>
-                        <a href="https://doi.org/10.1017/pasa.2025.10055">DOI</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Conference -->
-            <h3 id="conference" class="mt-5" style="margin-top: 2rem;">Conference Participation</h3>
-            <div class="publication-list">
-                <div class="publication-item">
-                    <div class="publication-title"><strong>Oral Presentation:</strong> The Influence of Transport on
-                        Chemistry in the Middle Atmosphere of Venus</div>
-                    <div class="publication-authors">2025 AGU Annual Meeting (Dec. 2025)</div>
-                    <div class="publication-links">
-                        <a href="https://drive.google.com/file/d/1_ObhFCslHL6sZRcNspwYWkLuTCx9fcUy/view?usp=drive_link">Slides
-                            PDF</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title"><strong>Poster:</strong> Modeling Atmospheric Chemistry of the Ultra
-                        Low Density Exoplanet WASP-193b</div>
-                    <div class="publication-authors">2026 Annual Meeting of the Physical Society of Taiwan (Jan. 2026)
-                    </div>
-                    <div class="publication-authors"><strong>Poster Award (Honorable Mention)</strong></div>
-                    <div class="publication-links">
-                        <a href="https://drive.google.com/file/d/1L-rbGoQZDikwoi5l4os0t0ps_Lvs0isH/view?usp=sharing">Poster
-                            PDF</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title"><strong>Poster:</strong> Identifying Binary Asteroids Using Machine
-                        Learning with Simulated Lightcurves and FOSSIL Survey Data</div>
-                    <div class="publication-authors">2025 Annual Meeting of the Astronomical Society of Republic of
-                        China (May. 2025)</div>
-                    <div class="publication-links">
-                        <a href="https://drive.google.com/file/d/1yQklc8RHyE-WItWgRwyMdkihUxfsnBhG/view?usp=drive_link">Poster
-                            PDF</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title"><strong>Poster:</strong> Inferring Obscured Cosmic Black Hole
-                        Accretion History from AGN Found by JWST/MIRI CEERS Survey</div>
-                    <div class="publication-authors">2025 Annual Meeting of the Physical Society of Taiwan (Jan. 2025)
-                    </div>
-                    <div class="publication-links">
-                        <a href="https://drive.google.com/file/d/187xmAs9e35PR2UUY69j-fQmACC7BVBYe/view?usp=sharing">Poster
-                            PDF</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Presentations and Posters -->
-            <h3 id="posters" class="mt-5" style="margin-top: 2rem;">Presentations and Slides</h3>
-            <div class="publication-list">
-                <div class="publication-item">
-                    <div class="publication-title">The Influence of Transport on Chemistry in the Middle Atmosphere of
-                        Venus</div>
-                    <div class="publication-authors">2025 Caltech SURF Seminar</div>
-                    <div class="publication-links">
-                        <a href="https://drive.google.com/file/d/1zOAUOuNgq-3LHZDfanLyUwj_dHhbLUf9/view?usp=sharing">Slides
-                            PDF</a>
-                    </div>
-                </div>
-            </div>
-
-
-        </div>
-    </section>
-
-    <!-- Awards Section -->
-    <section id="awards" class="publications">
-        <div class="container">
-            <div class="section-title">
-                <h2>Awards & Honors</h2>
-                <p>Recognition for academic and scientific achievements</p>
-            </div>
-
-            <h3>University (National Taiwan University)</h3>
-            <div class="publication-list">
-                <div class="publication-item">
-                    <div class="publication-title">2026 Annual Meeting of the Physical Society of Taiwan — Poster Award
-                        (Honorable Mention)</div>
-                    <div class="publication-authors">Awarded for top 10% in scientific presentation and research
-                        content. (2026)</div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title">Caltech Summer Undergraduate Research BaBar Fellow</div>
-                    <div class="publication-authors">Caltech SURF Fellow, awarded to NTU undergraduate (Jun. 2025 - Aug.
-                        2025)</div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title">Taiwan Astronomical ObserVatories Alliance (TARA)</div>
-                    <div class="publication-authors">Summer Research Internship, awarded to Taiwanese undergraduate
-                        (Jul. 2024 - Aug. 2024)</div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title">First Prize, Competition for Innovative Experiment in General Physics
-                    </div>
-                    <div class="publication-authors">Designed experiment investigating the phenomenon of a marble on a
-                        rotating track</div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title">2025 NASA Hackathon SpaceApps Challenge</div>
-                    <div class="publication-authors">Silver Award (Kaohsiung)</div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title">2023 NASA Hackathon SpaceApps Challenge</div>
-                    <div class="publication-authors">CAVES Cosmos Communicator Award (Taichung)</div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title">2025 Student Altruism Award</div>
-                    <div class="publication-authors">National Taiwan University</div>
-                </div>
-            </div>
-
-            <h3 style="margin-top: 2rem;">High School</h3>
-            <div class="publication-list">
-                <div class="publication-item">
-                    <div class="publication-title">Silver Medal, International Earth Science Olympiad - Data Mining Test
-                    </div>
-                    <div class="publication-authors">Personal ranked 25th</div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title">Silver Medal, International Earth Science Olympiad - National Team
-                        Field Investigation</div>
-                    <div class="publication-authors">Evaluating Human Impacts and Marine Environment by Listening to
-                        Snapping Shrimps</div>
-                </div>
-                <div class="publication-item">
-                    <div class="publication-title">Third Prize, Taiwan International Science Fair</div>
-                    <div class="publication-authors">Investigating the Cause and Distribution of Binary Asteroids</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Activities Section -->
-    <section id="activities" class="activities">
-        <div class="container">
-            <div class="section-title">
-                <h2>Activities & Outreach</h2>
-                <p> Science Communication, Education, and Community Engagement</p>
-            </div>
-
-            <div class="activities-grid">
-
-                <!-- Hoshiko -->
-                <div id="hoshiko" class="activity-card">
-                    <h3><i>🌟</i> Hoshiko Plan</h3>
-                    <p>Lighting up rural corners with the power of astronomy and nature education.</p>
-                    <ul>
-                        <li>Hoshiko Plan, Founder</li>
-                        <li>NGO for STEM education</li>
-                        <li>Bridge educational gaps by Nature and astronomy</li>
-                    </ul>
-                    <a href="https://hoshikoplan.github.io/Hoshiko_website/" class="btn">Hoshiko Plan</a>
-                </div>
-
-                <!-- Pop-science -->
-                <div id="pop-science" class="activity-card">
-                    <h3><i>🎤</i> POP-Science Talks</h3>
-                    <p>Some talks and presentations.</p>
-                    <ul>
-                        <li>Astronomy, Asteroids and fall in love</li>
-                    </ul>
-                    <a href="presentations.html" class="btn">View Talks</a>
-                </div>
-
-
-                <!-- Astronomy Clubs -->
-                <div id="clubs" class="activity-card">
-                    <h3><i>🔭</i> Astronomy Clubs & Student Association</h3>
-                    <p>Leading astronomy organizations to foster community engagement.</p>
-                    <ul>
-                        <li>President, HCHS Astronomy Club (Sep. 2020 - Present)</li>
-                        <li>President, NTU Astronomy Club</li>
-                        <li>Vice President, Student Association of Physics Department (Sep. 2023 - Jun. 2025)</li>
-                        <li>Organizer of stargazing events and observational campaigns</li>
-                    </ul>
-
-                    <a href="https://www.facebook.com/ntuast" class="btn">Club Activities</a>
-                </div>
-
-                <!-- Science Communication -->
-                <div id="science-comm" class="activity-card">
-                    <h3><i>📝</i> Science Communication</h3>
-                    <p>Writing and sharing knowledge to inspire curiosity in astronomy.</p>
-                    <ul>
-                        <li>Popular science articles for 《Science Monthly》 (longest-standing popular science magazine in
-                            Taiwan)</li>
-                        <li>First Prize, NTU Literature Award Short Story Category</li>
-                    </ul>
-                    <a href="https://www.scimonth.com.tw/search-Detail?kw=%E8%AC%9D%E6%89%BF%E5%AE%89" class="btn">View
-                        Articles</a>
-                </div>
-
-                <!-- EASY -->
-                <div id="projects" class="activity-card">
-                    <h3><i>🚀</i> EASY Team Member</h3>
-                    <p>Contributing to the EASY Astronomy and Earth Science promotion team.</p>
-                    <ul>
-                        <li> Published some articles on social media.</li>
-                        <li> Present the beauty of astronomy and earth science.</li>
-                    </ul>
-                    <a href="https://www.facebook.com/easyearthEXPO" class="btn">Our Facebook</a>
-                </div>
-
-
-
-
-                <!-- Write -->
-                <div id="write" class="activity-card">
-                    <h3><i>🖊️</i> Write </h3>
-                    <p>Some short stories here.</p>
-                    <ul>
-                        <li>First Prize, NTU Literary Award</li>
-                        <li>Newcomer Award, United lifestyle</li>
-
-                    </ul>
-                    <a href="https://www.unitas.me/archives/51758" class="btn">UNITAS</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-title">
-                <h2>Contact Me</h2>
-                <p>Feel free to contact for questions, collaborations or opportunities</p>
-            </div>
-
-            <div class="contact-info" style="max-width: 600px; margin: 0 auto;">
-                <div class="contact-item">
-                    <i>📧</i>
+        <section class="section" id="research" aria-labelledby="research-title">
+            <div class="container">
+                <div class="section-heading" data-reveal>
                     <div>
-                        <h3>Email</h3>
-                        <p>didymos65803@gmail.com</p>
+                        <h2 id="research-title">Current research</h2>
                     </div>
+                    <p>Current projects span coupled atmospheric chemistry and climate, upper-atmosphere escape, and transport in Solar System and exoplanet atmospheres.</p>
                 </div>
 
-                <div class="contact-item">
-                    <i>🏢</i>
-                    <div>
-                        <h3>Address</h3>
-                        <p>Department of Physics, National Taiwan University<br>No. 1, Sec. 4, Roosevelt Road, Taipei,
-                            Taiwan</p>
-                    </div>
-                </div>
+                <div class="research-list">
+                    <article class="research-item" data-reveal>
+                        <div class="research-copy">
+                            <h3>The exoplanet sulfur shoreline</h3>
+                            <p>We use a coupled VULCAN–PICASO framework to study how atmospheric chemistry and radiative–convective structure jointly shape the distribution of sulfur-bearing species across exoplanet environments.</p>
+                            <p class="research-meta">Academia Sinica Institute of Astronomy and Astrophysics · Mentor: <a href="https://www.asiaa.sinica.edu.tw/people/cv.php?i=smtsai">Shang-Min Tsai</a></p>
+                        </div>
+                    </article>
 
-                <div class="contact-item">
-                    <i>🔗</i>
-                    <div>
-                        <h3>Social Media</h3>
-                        <p>Find me on GitHub, Facebook, Instagram, and Twitter!</p>
-                    </div>
-                </div>
-                <div class="social-links">
+                    <article class="research-item" data-reveal>
+                        <div class="research-copy">
+                            <h3>Atmospheric escape from WASP-33 b</h3>
+                            <p>We model the upper atmosphere of the ultra-hot Jupiter WASP-33 b to investigate atmospheric escape and compare synthetic metastable-helium absorption with observations.</p>
+                            <p class="research-meta">California Institute of Technology · Mentor: <a href="https://www.heatherknutson.org/">Heather A. Knutson</a></p>
+                        </div>
+                    </article>
 
+                    <article class="research-item research-item--with-media" data-reveal>
+                        <div class="research-copy">
+                            <h3>Middle-atmosphere chemistry on Venus</h3>
+                            <p>We develop a microphysical condensation–evaporation model within a two-dimensional chemical-transport framework, coupling atmospheric dynamics, aerosol transport, and photochemistry to investigate the vertical D/H profile in Venus’s middle atmosphere.</p>
+                            <p class="research-meta">California Institute of Technology · Mentor: <a href="https://www.gps.caltech.edu/people/yuk-l-yung">Yuk L. Yung</a></p>
+                        </div>
+                        <div class="research-media-frame research-media-frame--venus">
+                            <img src="images/venus-h2o-hdo-profiles.png" alt="Four-panel plot comparing initial and final vertical mixing-ratio profiles of gaseous H2O and HDO in Venus’s middle atmosphere" width="664" height="698">
+                        </div>
+                    </article>
 
-                    <div class="social-links" style="display: flex; justify-content: center; margin-top: 2rem;">
-                        <a href="https://github.com/Didymos65803" title="GitHub"><img src="images/github.svg"
-                                alt="GitHub" width="24" height="24"></a>
-                        <a href="https://www.facebook.com/andy.hsieh.1460/" title="Facebook"><img
-                                src="images/facebook.png" alt="Facebook" width="24" height="24"></a>
-                        <a href="https://www.instagram.com/didymos.65803/" title="Instagram"><img
-                                src="images/instagram.png" alt="Instagram" width="24" height="24"></a>
-                        <a href="https://x.com/didymos65803" title="Twitter"><img src="images/twitter.png" alt="Twitter"
-                                width="24" height="24"></a>
-
-                    </div>
+                    <article class="research-item research-item--with-media" data-reveal>
+                        <div class="research-copy">
+                            <h3>The atmosphere of WASP-193 b</h3>
+                            <p>We use VULCAN with coupled radiative-transfer modeling to investigate how deep energy deposition reshapes the thermal structure and chemical composition of WASP-193 b, and how those changes may appear in JWST observations.</p>
+                            <p class="research-meta">Academia Sinica Institute of Astronomy and Astrophysics · Mentor: <a href="https://www.asiaa.sinica.edu.tw/people/cv.php?i=smtsai">Shang-Min Tsai</a></p>
+                        </div>
+                        <img class="research-media research-media--diagram" src="images/wasp193-coupled-model.png" alt="Diagram of the coupled VULCAN chemistry and PICASO/AGNI radiative-transfer workflow used for WASP-193 b, including Gaussian deep heating" width="782" height="524">
+                    </article>
                 </div>
             </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2025 Cheng An Hsieh. All Rights Reserved.</p>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#research">Research</a>
-                    <a href="#publications">Publications</a>
-                    <a href="#awards">Awards</a>
-                    <a href="#activities">Activities</a>
-                    <a href="#contact">Contact</a>
+        <section class="section section--paper-light" id="previous" aria-labelledby="previous-title">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <div>
+                        <h2 id="previous-title">Previous research</h2>
+                    </div>
+                    <p>Earlier projects in extragalactic astronomy and small-body science developed the observational and computational perspective that now informs my planetary-atmosphere research.</p>
                 </div>
-                <p></p>
+
+                <div class="previous-grid">
+                    <article class="previous-card" data-reveal>
+                        <div class="previous-card__copy">
+                            <h3>Obscured black-hole accretion history</h3>
+                            <p>Using JWST/MIRI CEERS sources to investigate the growth history of obscured active galactic nuclei.</p>
+                            <p class="research-meta">National Tsing Hua University · Mentor: Tomotsugu Goto</p>
+                            <a class="text-link" href="https://doi.org/10.1017/pasa.2025.10055">Read the PASA paper</a>
+                        </div>
+                    </article>
+
+                    <article class="previous-card" data-reveal data-reveal-delay="1">
+                        <div class="previous-card__copy">
+                            <h3>Identifying binary asteroids</h3>
+                            <p>Developing simulated light curves and machine-learning approaches to identify binary asteroids in survey data.</p>
+                            <p class="research-meta">Academia Sinica Institute of Astronomy and Astrophysics · Mentor: <a href="https://www.asiaa.sinica.edu.tw/people/cv_c.php?i=rckchang">Chan-Kao Chang</a></p>
+                        </div>
+                    </article>
+                </div>
             </div>
+        </section>
+
+        <section class="section" id="outputs" aria-labelledby="outputs-title">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <div>
+                        <h2 id="outputs-title">Publications, abstracts &amp; presentations</h2>
+                    </div>
+                    <p>Research articles and conference contributions are listed separately to make publication status clear. A fuller record of research and public talks is available on the presentations page.</p>
+                </div>
+
+                <section class="output-group" aria-labelledby="peer-reviewed-title" data-reveal>
+                    <h3 class="output-group__title" id="peer-reviewed-title">Peer-reviewed publication</h3>
+                    <ul class="output-list">
+                        <li class="output-item">
+                            <span class="output-year">2025</span>
+                            <div class="output-copy">
+                                <h3>Inferring obscured cosmic black hole accretion history from AGN found by JWST/MIRI CEERS survey</h3>
+                                <p><strong>C.-A. Hsieh</strong>, T. Goto, C.-T. Ling, S. J. Kim, T. Hashimoto, T. C.-C. Chien, and A. Y.-A. Chen</p>
+                                <p><em>Publications of the Astronomical Society of Australia</em>, 42, e095</p>
+                            </div>
+                            <div class="output-links" aria-label="Publication links">
+                                <a href="https://www.cambridge.org/core/journals/publications-of-the-astronomical-society-of-australia/article/inferring-obscured-cosmic-black-hole-accretion-history-from-agn-found-by-jwstmiri-ceers-survey/9D3050203FECEED06361BFAAF6A76E1C">PASA</a>
+                                <a href="https://arxiv.org/abs/2505.24308">arXiv</a>
+                                <a href="https://doi.org/10.1017/pasa.2025.10055">DOI</a>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="output-group" aria-labelledby="abstract-title" data-reveal>
+                    <h3 class="output-group__title" id="abstract-title">Conference abstract</h3>
+                    <ul class="output-list">
+                        <li class="output-item">
+                            <span class="output-year">2025</span>
+                            <div class="output-copy">
+                                <h3>The Influence of Transport on Chemistry in the Middle Atmosphere of Venus</h3>
+                                <p><strong>C. A. Hsieh</strong>, T. J. Liao, F. P. Mills, C. D. Parkinson, and Y. L. Yung</p>
+                                <p>AGU Fall Meeting Abstracts</p>
+                            </div>
+                            <div class="output-links"><a href="https://scholar.google.com.tw/citations?view_op=view_citation&amp;hl=en&amp;user=HPSk3zIAAAAJ&amp;citation_for_view=HPSk3zIAAAAJ:u-x6o8ySG0sC">Google Scholar</a></div>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="output-group" aria-labelledby="selected-presentation-title" data-reveal>
+                    <h3 class="output-group__title" id="selected-presentation-title">Selected research presentations</h3>
+                    <ul class="output-list">
+                        <li class="output-item">
+                            <span class="output-year">2026</span>
+                            <div class="output-copy">
+                                <h3>The Influence of Aerosol-Driven Transport on the D/H Stratification in the Middle Atmosphere of Venus</h3>
+                                <p>Oral presentation · ASROC Annual Meeting</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/1TpgzOZ0V7tQhGCtC6aXy8zV1BiZSic32/view?usp=drive_link">Slides</a></div>
+                        </li>
+                        <li class="output-item">
+                            <span class="output-year">2026</span>
+                            <div class="output-copy">
+                                <h3>Modeling Atmospheric Chemistry of the Ultra-Low-Density Exoplanet WASP-193 b</h3>
+                                <p>Oral presentation · ASROC Annual Meeting</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/1ZzoOJlLysidzZqm9gABottDDvIcjm7sT/view?usp=drive_link">Slides</a></div>
+                        </li>
+                        <li class="output-item">
+                            <span class="output-year">2026</span>
+                            <div class="output-copy">
+                                <h3>Modeling Atmospheric Chemistry of the Ultra-Low-Density Exoplanet WASP-193 b</h3>
+                                <p>Poster · Annual Meeting of the Physical Society of Taiwan · Poster Award (Honorable Mention)</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/1L-rbGoQZDikwoi5l4os0t0ps_Lvs0isH/view?usp=sharing">Poster PDF</a></div>
+                        </li>
+                        <li class="output-item">
+                            <span class="output-year">2025</span>
+                            <div class="output-copy">
+                                <h3>The Influence of Transport on Chemistry in the Middle Atmosphere of Venus</h3>
+                                <p>Oral presentation · AGU Fall Meeting</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/1_ObhFCslHL6sZRcNspwYWkLuTCx9fcUy/view?usp=drive_link">Slides</a></div>
+                        </li>
+                        <li class="output-item">
+                            <span class="output-year">2025</span>
+                            <div class="output-copy">
+                                <h3>Identifying Binary Asteroids Using Machine Learning with Simulated Lightcurves and FOSSIL Survey Data</h3>
+                                <p>Poster · Annual Meeting of the Astronomical Society of the Republic of China</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/1yQklc8RHyE-WItWgRwyMdkihUxfsnBhG/view?usp=drive_link">Poster PDF</a></div>
+                        </li>
+                    </ul>
+                    <a class="text-link" href="presentations.html">View all presentations</a>
+                </section>
+            </div>
+        </section>
+
+        <section class="section section--paper-light" id="awards" aria-labelledby="awards-title">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <div>
+                        <h2 id="awards-title">Awards, fellowships &amp; programs</h2>
+                    </div>
+                    <p>A concise selection of research, academic, outreach, and earlier science awards.</p>
+                </div>
+
+                <div class="award-grid" data-reveal>
+                    <article class="award">
+                        <span class="award__year">2026</span>
+                        <h3>Poster Award — Honorable Mention</h3>
+                        <p>Annual Meeting of the Physical Society of Taiwan</p>
+                    </article>
+                    <article class="award">
+                        <span class="award__year">2025 &amp; 2026</span>
+                        <h3>Caltech SURF BaBar Fellow</h3>
+                        <p>Summer Undergraduate Research Fellowship</p>
+                    </article>
+                    <article class="award">
+                        <span class="award__year">2025 &amp; 2026</span>
+                        <h3>Student Altruism Award</h3>
+                        <p>National Taiwan University</p>
+                    </article>
+                    <article class="award">
+                        <span class="award__year">2025</span>
+                        <h3>Outstanding Undergraduate Thesis — Honorable Mention</h3>
+                        <p>Taiwan Physical Society</p>
+                    </article>
+                    <article class="award">
+                        <span class="award__year">2025</span>
+                        <h3>Silver Award</h3>
+                        <p>NASA Space Apps Challenge, Kaohsiung</p>
+                    </article>
+                    <article class="award">
+                        <span class="award__year">2024</span>
+                        <h3>First Prize, Innovative General Physics Experiment</h3>
+                        <p>National Taiwan University</p>
+                    </article>
+                    <article class="award">
+                        <span class="award__year">2024</span>
+                        <h3>TAOVA Summer Research Internship</h3>
+                        <p>Summer research program</p>
+                    </article>
+                    <article class="award">
+                        <span class="award__year">2022</span>
+                        <h3>Silver Medal</h3>
+                        <p>International Earth Science Olympiad (IESO)</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="outreach" aria-labelledby="outreach-title">
+            <div class="container">
+                <div class="section-heading" data-reveal>
+                    <div>
+                        <h2 id="outreach-title">Science communication &amp; writing</h2>
+                    </div>
+                    <p>Research is one part of how I engage with science. I also organize astronomy education, give public talks, and write science and fiction for broader audiences.</p>
+                </div>
+
+                <div class="outreach-grid">
+                    <article class="outreach-card" data-reveal>
+                        <span class="outreach-card__icon" aria-hidden="true">🌟</span>
+                        <h3>Hoshiko Plan</h3>
+                        <p class="outreach-card__lede">Lighting up rural corners with the power of astronomy and nature education.</p>
+                        <ul class="outreach-list">
+                            <li>Hoshiko Plan, Founder</li>
+                            <li>NGO for STEM education</li>
+                            <li>Bridge educational gaps through nature and astronomy</li>
+                        </ul>
+                        <a class="text-link" href="https://hoshikoplan.github.io/Hoshiko_website/">Hoshiko Plan</a>
+                    </article>
+                    <article class="outreach-card" data-reveal data-reveal-delay="1">
+                        <span class="outreach-card__icon" aria-hidden="true">🎤</span>
+                        <h3>POP-Science Talks</h3>
+                        <p class="outreach-card__lede">Some talks and presentations.</p>
+                        <ul class="outreach-list">
+                            <li>Astronomy, Asteroids and fall in love</li>
+                        </ul>
+                        <a class="text-link" href="presentations.html">View Talks</a>
+                    </article>
+                    <article class="outreach-card" data-reveal data-reveal-delay="2">
+                        <span class="outreach-card__icon" aria-hidden="true">🔭</span>
+                        <h3>Astronomy Clubs &amp; Student Association</h3>
+                        <p class="outreach-card__lede">Leading astronomy organizations to foster community engagement.</p>
+                        <ul class="outreach-list">
+                            <li>President, HCHS Astronomy Club (Sep. 2020–Present)</li>
+                            <li>President, NTU Astronomy Club</li>
+                            <li>Vice President, Student Association of Physics Department (Sep. 2023–Jun. 2025)</li>
+                            <li>Organizer of stargazing events and observational campaigns</li>
+                        </ul>
+                        <a class="text-link" href="https://www.facebook.com/ntuast">Club Activities</a>
+                    </article>
+                    <article class="outreach-card" data-reveal>
+                        <span class="outreach-card__icon" aria-hidden="true">📝</span>
+                        <h3>Science Communication</h3>
+                        <p class="outreach-card__lede">Writing and sharing knowledge to inspire curiosity in astronomy.</p>
+                        <ul class="outreach-list">
+                            <li>Popular-science articles for <em>Science Monthly</em>, Taiwan’s longest-standing popular-science magazine</li>
+                            <li>First Prize, NTU Literature Award — Short Story Category</li>
+                        </ul>
+                        <a class="text-link" href="https://www.scimonth.com.tw/search-Detail?kw=%E8%AC%9D%E6%89%BF%E5%AE%89">View Articles</a>
+                    </article>
+                    <article class="outreach-card" data-reveal data-reveal-delay="1">
+                        <span class="outreach-card__icon" aria-hidden="true">🚀</span>
+                        <h3>EASY Team Member</h3>
+                        <p class="outreach-card__lede">Contributing to the EASY Astronomy and Earth Science promotion team.</p>
+                        <ul class="outreach-list">
+                            <li>Published some articles on social media</li>
+                            <li>Present the beauty of astronomy and Earth science</li>
+                        </ul>
+                        <a class="text-link" href="https://www.facebook.com/easyearthEXPO">Our Facebook</a>
+                    </article>
+                    <article class="outreach-card" data-reveal data-reveal-delay="2">
+                        <span class="outreach-card__icon" aria-hidden="true">🖊️</span>
+                        <h3>Write</h3>
+                        <p class="outreach-card__lede">Some short stories here.</p>
+                        <ul class="outreach-list">
+                            <li>First Prize, NTU Literary Award</li>
+                            <li>Newcomer Award, <em>United lifestyle</em></li>
+                        </ul>
+                        <a class="text-link" href="https://www.unitas.me/archives/51758">UNITAS</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact-band" id="contact" aria-labelledby="contact-title">
+            <div class="container contact-grid">
+                <div data-reveal>
+                    <h2 id="contact-title">Contact me</h2>
+                    <p>For research questions, collaborations, or opportunities, email me or explore my public work and code.</p>
+                </div>
+                <div class="contact-actions" data-reveal data-reveal-delay="1">
+                    <p class="contact-email"><span>Email:</span> <a href="mailto:didymos65803@gmail.com">didymos65803@gmail.com</a></p>
+                    <a class="button button--ghost" href="https://www.linkedin.com/in/cheng-an-hsieh-0412b1365">LinkedIn</a>
+                    <a class="button button--ghost" href="https://github.com/Didymos65803">GitHub</a>
+                    <a class="button button--ghost" href="https://x.com/didymos65803">Twitter</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span data-current-year>2026</span> Cheng-An Hsieh. Built as a lightweight static research homepage.</p>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="#research">Research</a>
+                <a href="#outputs">Publications</a>
+                <a href="presentations.html">Talks &amp; presentations</a>
+                <a href="https://didymos65803.github.io/blog/">Blog</a>
+            </nav>
         </div>
     </footer>
-
-    <!-- JavaScript -->
-    <script>
-        // Mobile Navigation Toggle
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navMenu = document.querySelector('nav ul');
-
-        menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('show');
-        });
-
-        // Smooth Scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 70,
-                        behavior: 'smooth'
-                    });
-
-                    // Close mobile menu if open
-                    if (navMenu.classList.contains('show')) {
-                        navMenu.classList.remove('show');
-                    }
-                }
-            });
-        });
-
-        // No form submission code needed
-
-        // Add active class to navigation based on scroll position
-        window.addEventListener('scroll', function () {
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('nav ul li a');
-
-            let current = '';
-
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                const sectionHeight = section.clientHeight;
-
-                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
-                    current = '#' + section.getAttribute('id');
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === current) {
-                    link.classList.add('active');
-                }
-            });
-        });
-    </script>
 </body>
-
 </html>

@@ -1,545 +1,252 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presentations | Hsieh Cheng An</title>
-    <style>
-        /* Variables */
-        :root {
-            --primary-color: #302c50;
-            --secondary-color: #bca9ec;
-            --accent-color: #e74c3c;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
-            --transition: all 0.3s ease;
-            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            --border-radius: 4px;
-        }
-
-        /* Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f5f5f5;
-        }
-
-        a {
-            text-decoration: none;
-            color: var(--secondary-color);
-            transition: var(--transition);
-        }
-
-        a:hover {
-            color: var(--accent-color);
-        }
-
-        h1,
-        h2,
-        h3,
-        h4 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-
-        .btn {
-            display: inline-block;
-            background: var(--secondary-color);
-            color: white;
-            padding: 0.7rem 1.5rem;
-            border: none;
-            border-radius: var(--border-radius);
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn:hover {
-            background: var(--primary-color);
-            color: white;
-        }
-
-        /* Header */
-        header {
-            background-color: var(--light-color);
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 0;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        .logo span {
-            color: var(--secondary-color);
-        }
-
-        /* Navigation */
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            position: relative;
-        }
-
-        nav ul li a {
-            display: block;
-            padding: 1rem;
-            color: var(--primary-color);
-            font-weight: 500;
-        }
-
-        nav ul li a:hover {
-            color: var(--secondary-color);
-        }
-
-        /* Dropdown */
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background-color: white;
-            min-width: 200px;
-            box-shadow: var(--shadow);
-            z-index: 1;
-            border-radius: var(--border-radius);
-        }
-
-        .dropdown-content a {
-            padding: 1rem;
-            display: block;
-            color: var(--primary-color);
-        }
-
-        .dropdown-content a:hover {
-            background-color: var(--light-color);
-        }
-
-        .dropdown:hover .dropdown-content {
-            display: block;
-        }
-
-        /* Mobile Navigation */
-        .menu-toggle {
-            display: none;
-            cursor: pointer;
-            font-size: 1.5rem;
-        }
-
-        /* Main Content */
-        .main-content {
-            padding: 4rem 0;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        /* Presentations Grid */
-        .presentations-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1rem;
-            /* Reduced gap for less vertical space */
-        }
-
-        .presentation-card {
-            background-color: white;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            transition: var(--transition);
-        }
-
-        .presentation-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .presentation-card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-
-        .presentation-content {
-            padding: 1.5rem;
-        }
-
-        .presentation-content h3 {
-            margin-bottom: 0.5rem;
-        }
-
-        .presentation-content .meta {
-            color: #666;
-            font-style: italic;
-            margin-bottom: 1rem;
-        }
-
-        .presentation-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .tag {
-            background-color: var(--light-color);
-            padding: 0.3rem 0.7rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-        }
-
-        .presentation-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-        }
-
-        .footer-content {
-            display: grid;
-            gap: 1rem;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin: 1rem 0;
-        }
-
-        .footer-links a {
-            color: var(--light-color);
-        }
-
-        .footer-links a:hover {
-            color: var(--secondary-color);
-        }
-
-        /* Media Queries */
-        @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
-
-            nav ul {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background-color: white;
-                box-shadow: var(--shadow);
-            }
-
-            nav ul.show {
-                display: flex;
-            }
-
-            .dropdown-content {
-                position: static;
-                box-shadow: none;
-                background-color: var(--light-color);
-            }
-
-            .presentations-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Talks &amp; Presentations | Cheng-An Hsieh</title>
+    <meta name="description" content="Research presentations, conference posters, public astronomy talks, and science communication by Cheng-An Hsieh.">
+    <meta name="author" content="Cheng-An Hsieh">
+    <link rel="canonical" href="https://didymos65803.github.io/presentations.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Talks &amp; Presentations | Cheng-An Hsieh">
+    <meta property="og:description" content="Research presentations and public science talks, organized by audience and format.">
+    <meta property="og:url" content="https://didymos65803.github.io/presentations.html">
+    <meta name="theme-color" content="#f7f4fc">
+    <script src="site.js" defer></script>
 </head>
-
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">Hsieh Cheng <span>An</span></div>
-                <div class="menu-toggle">
-                    <i>☰</i>
-                </div>
-                <nav>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="index.html#about">About</a></li>
-                        <li class="dropdown">
-                            <a href="index.html#research">Research</a>
-                            <div class="dropdown-content">
-                                <a href="index.html#blackhole">Black Hole Accretion</a>
-                                <a href="index.html#binary-asteroids">Binary Asteroids</a>
-                                <a href="index.html#venus">Venus Atmospheric Dynamics</a>
-                            </div>
-                        </li>
-                        <li class="dropdown">
-                            <a href="index.html#publications">Publications</a>
-                            <div class="dropdown-content">
-                                <a href="index.html#papers">Papers</a>
-                                <a href="index.html#presentations">Presentations</a>
-                                <a href="#">All Presentations</a>
-                                <a href="index.html#posters">Posters</a>
-                            </div>
-                        </li>
-                        <li class="dropdown">
-                            <a href="index.html#activities">Activities</a>
-                            <div class="dropdown-content">
-                                <a href="index.html#science-comm">Science Communication</a>
-                                <a href="index.html#clubs">Astronomy Clubs</a>
-                                <a href="index.html#projects">Special Projects</a>
-                            </div>
-                        </li>
-                        <li><a href="index.html#contact">Contact</a></li>
-                    </ul>
-                </nav>
-            </div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Cheng-An Hsieh, home">
+                <span>Cheng-An <strong>Hsieh</strong></span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Toggle navigation">
+                <span aria-hidden="true"></span>
+            </button>
+
+            <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+                <a href="index.html#research">Research</a>
+                <a href="index.html#outputs">Publications</a>
+                <a href="index.html#outreach">Outreach</a>
+                <a href="presentations.html" aria-current="page">Talks &amp; presentations</a>
+                <a href="index.html#contact">Contact</a>
+                <a href="https://didymos65803.github.io/blog/">Blog</a>
+                <a class="nav-utility" href="Cheng_An_CV.pdf">CV</a>
+            </nav>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <section class="main-content">
-        <div class="container">
-            <div class="section-title">
-                <h1>POP-Science Talks</h1>
-                <p>Astronomy in Love!</p>
+    <main id="main-content">
+        <header class="page-hero">
+            <div class="container page-hero__grid">
+                <div data-reveal>
+                    <h1>Talks &amp; presentations</h1>
+                </div>
+                <p class="page-hero__lede" data-reveal data-reveal-delay="1">Research presentations and public science talks serve different audiences. This page keeps them separate while preserving both parts of my work.</p>
             </div>
+        </header>
 
-            <!-- Presentations Grid -->
-
-            <div class="presentations-grid">
-                <!-- Presentation top -->
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>Anatomy of Planets: From Diamond Rain to Pale Blue Dot</h3>
-                        <div class="meta">2026 逐星天文寒訓</div>
-                        <div class="meta">2026 Winter Training for Astronomy Clubs in Hsinchu</div>
-                        <div class="meta">2026.01.28</div>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1eLf1-_XIyJQoSguTrrWdv5jpF-2Iktvd/view?usp=sharing"
-                                class="btn">Slides</a>
-                        </div>
+        <div class="section">
+            <div class="container">
+                <section class="presentation-section" aria-labelledby="research-presentations-title">
+                    <div class="presentation-section__heading" data-reveal>
+                        <h2 id="research-presentations-title">Research presentations</h2>
                     </div>
-                </div>
 
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>Astronomy in Love ver.2</h3>
-                        <div class="meta">2026 逐星天文寒訓</div>
-                        <div class="meta">2026 Winter Training for Astronomy Clubs in Hsinchu</div>
-                        <div class="meta">2026.01.27</div>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1PIOiiee_ECUNN2zKmFumA1rubpm6b7uR/view?usp=drive_link"
-                                class="btn">Slides</a>
-                        </div>
+                    <ol class="research-presentation-list">
+                        <li class="research-presentation" data-reveal>
+                            <div class="research-presentation__date">May 2026<br>Oral</div>
+                            <div>
+                                <h3>The Influence of Aerosol-Driven Transport on the D/H Stratification in the Middle Atmosphere of Venus</h3>
+                                <p>ASROC Annual Meeting</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/1TpgzOZ0V7tQhGCtC6aXy8zV1BiZSic32/view?usp=drive_link">Slides</a></div>
+                        </li>
+
+                        <li class="research-presentation" data-reveal>
+                            <div class="research-presentation__date">May 2026<br>Oral</div>
+                            <div>
+                                <h3>Modeling Atmospheric Chemistry of the Ultra-Low-Density Exoplanet WASP-193 b</h3>
+                                <p>ASROC Annual Meeting</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/1ZzoOJlLysidzZqm9gABottDDvIcjm7sT/view?usp=drive_link">Slides</a></div>
+                        </li>
+
+                        <li class="research-presentation" data-reveal>
+                            <div class="research-presentation__date">Jan 2026<br>Poster</div>
+                            <div>
+                                <h3>Modeling Atmospheric Chemistry of the Ultra-Low-Density Exoplanet WASP-193 b</h3>
+                                <p>Annual Meeting of the Physical Society of Taiwan · Poster Award (Honorable Mention)</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/1L-rbGoQZDikwoi5l4os0t0ps_Lvs0isH/view?usp=sharing">Poster PDF</a></div>
+                        </li>
+
+                        <li class="research-presentation" data-reveal>
+                            <div class="research-presentation__date">Dec 2025<br>Oral</div>
+                            <div>
+                                <h3>The Influence of Transport on Chemistry in the Middle Atmosphere of Venus</h3>
+                                <p>AGU Fall Meeting</p>
+                            </div>
+                            <div class="output-links">
+                                <a href="https://drive.google.com/file/d/1_ObhFCslHL6sZRcNspwYWkLuTCx9fcUy/view?usp=drive_link">Slides</a>
+                                <a href="https://scholar.google.com.tw/citations?view_op=view_citation&amp;hl=en&amp;user=HPSk3zIAAAAJ&amp;citation_for_view=HPSk3zIAAAAJ:u-x6o8ySG0sC">Scholar</a>
+                            </div>
+                        </li>
+
+                        <li class="research-presentation" data-reveal>
+                            <div class="research-presentation__date">Aug 2025<br>Seminar</div>
+                            <div>
+                                <h3>The Influence of Transport on Chemistry in the Middle Atmosphere of Venus</h3>
+                                <p>Caltech SURF Seminar</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/1zOAUOuNgq-3LHZDfanLyUwj_dHhbLUf9/view?usp=sharing">Slides</a></div>
+                        </li>
+
+                        <li class="research-presentation" data-reveal>
+                            <div class="research-presentation__date">May 2025<br>Poster</div>
+                            <div>
+                                <h3>Identifying Binary Asteroids Using Machine Learning with Simulated Lightcurves and FOSSIL Survey Data</h3>
+                                <p>Annual Meeting of the Astronomical Society of the Republic of China</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/1yQklc8RHyE-WItWgRwyMdkihUxfsnBhG/view?usp=drive_link">Poster PDF</a></div>
+                        </li>
+
+                        <li class="research-presentation" data-reveal>
+                            <div class="research-presentation__date">Jan 2025<br>Poster</div>
+                            <div>
+                                <h3>Inferring Obscured Cosmic Black Hole Accretion History from AGN Found by JWST/MIRI CEERS Survey</h3>
+                                <p>Annual Meeting of the Physical Society of Taiwan</p>
+                            </div>
+                            <div class="output-links"><a href="https://drive.google.com/file/d/187xmAs9e35PR2UUY69j-fQmACC7BVBYe/view?usp=sharing">Poster PDF</a></div>
+                        </li>
+                    </ol>
+                </section>
+
+                <section class="presentation-section" aria-labelledby="public-talks-title">
+                    <div class="presentation-section__heading" data-reveal>
+                        <h2 id="public-talks-title">Public &amp; science communication talks</h2>
                     </div>
-                </div>
 
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>The Rover in the Star: From Solar System to Exoplanet</h3>
-                        <div class="meta">NTU Astronomy Club</div>
+                    <div class="talk-grid">
+                        <article class="talk-card" data-reveal>
+                            <span class="talk-card__date">January 28, 2026</span>
+                            <h3>Anatomy of Planets: From Diamond Rain to Pale Blue Dot</h3>
+                            <p>Winter Training for Astronomy Clubs in Hsinchu</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1eLf1-_XIyJQoSguTrrWdv5jpF-2Iktvd/view?usp=sharing">View slides</a>
+                        </article>
 
-                        <div class="meta">2025.11.06</div>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1WvfC_l48Qw2vbuDrfZmj2EX5-wNugxRV/view?usp=drive_link"
-                                class="btn">Slides</a>
-                        </div>
+                        <article class="talk-card" data-reveal data-reveal-delay="1">
+                            <span class="talk-card__date">January 27, 2026</span>
+                            <h3>Astronomy in Love ver.2</h3>
+                            <p>Winter Training for Astronomy Clubs in Hsinchu</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1PIOiiee_ECUNN2zKmFumA1rubpm6b7uR/view?usp=drive_link">View slides</a>
+                        </article>
+
+                        <article class="talk-card" data-reveal data-reveal-delay="2">
+                            <span class="talk-card__date">November 6, 2025</span>
+                            <h3>The Rover in the Star: From Solar System to Exoplanet</h3>
+                            <p>National Taiwan University Astronomy Club</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1WvfC_l48Qw2vbuDrfZmj2EX5-wNugxRV/view?usp=drive_link">View slides</a>
+                        </article>
+
+                        <article class="talk-card" data-reveal>
+                            <span class="talk-card__date">July 25, 2025</span>
+                            <h3>Summer Research in Caltech</h3>
+                            <p>Research-sharing talk</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1A9dTlTHUn_JiLmj0wQO9cexM4-dDLzim/view?usp=sharing">View slides</a>
+                        </article>
+
+                        <article class="talk-card" data-reveal data-reveal-delay="1">
+                            <span class="talk-card__date">July 19, 2025</span>
+                            <h3>Planetary Defense Mission II</h3>
+                            <p>EASY Science Chatroom</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1-NwJlDnz4mEfn6GJIt25P-tSZlHLpmXl/view?usp=sharing">View slides</a>
+                        </article>
+
+                        <article class="talk-card" data-reveal data-reveal-delay="2">
+                            <span class="talk-card__date">May 20, 2025</span>
+                            <h3>Astronomy in Writing</h3>
+                            <p>NTU Astronomy &amp; Literature Workshop</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1FhZ6wMOhN4IlARpJHoI7WA6oL4gRv2Hg/view?usp=drive_link">View slides</a>
+                        </article>
+
+                        <article class="talk-card" data-reveal>
+                            <span class="talk-card__date">May 6, 2025</span>
+                            <h3>Planetary Defense Mission</h3>
+                            <p>Nanshan High School Science Lecture</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1S8qvv3HN-lVdf-v9c9Vy7tIoj6RF_H9S/view?usp=drive_link">View slides</a>
+                        </article>
+
+                        <article class="talk-card" data-reveal data-reveal-delay="1">
+                            <span class="talk-card__date">October 3, 2024</span>
+                            <h3>Asteroid in Love</h3>
+                            <p>Astronomy club talk</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1HTyMAJ86pgmJHEDBRuX8zccrXoiiPmTB/view?usp=drive_link">View slides</a>
+                        </article>
+
+                        <article class="talk-card" data-reveal data-reveal-delay="2">
+                            <span class="talk-card__date">August 4, 2024</span>
+                            <h3>Particle Physics and Cosmology</h3>
+                            <p>NTHU Astro Camp · Collaborative talk</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1dW5cHhS4R8khdQqRiIXQTyd9IU8-07o8/view?usp=drive_link">View slides</a>
+                        </article>
+
+                        <article class="talk-card" data-reveal>
+                            <span class="talk-card__date">August 4, 2024</span>
+                            <h3>Astronomy in Love</h3>
+                            <p>NTHU Astro Camp</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1BcDdZyYzFdjTymL2o-9HgTdC3lw7BCfs/view?usp=drive_link">View slides</a>
+                        </article>
+
+                        <article class="talk-card" data-reveal data-reveal-delay="1">
+                            <span class="talk-card__date">February 5, 2024</span>
+                            <h3>Science Discussion</h3>
+                            <p>Winter Training for Astronomy Clubs in Hsinchu</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1xbk5S-XQKk3Uv41pg8vfHh9ZdRcd6oe2/view?usp=drive_link">View slides</a>
+                        </article>
+
+                        <article class="talk-card" data-reveal data-reveal-delay="2">
+                            <span class="talk-card__date">January 30, 2024</span>
+                            <h3>The Multi-Messenger of Universe</h3>
+                            <p>National Taiwan University Physics Camp</p>
+                            <a class="text-link" href="https://drive.google.com/file/d/1g0R8XkUHdSPTmr1nrcEtbUHXG8rFt3em/view?usp=drive_link">View slides</a>
+                        </article>
                     </div>
-                </div>
-
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>Summer Research in Caltech</h3>
-                        <div class="meta">UCSD Gurnal Club</div>
-
-                        <div class="meta">2025.07.25</div>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1A9dTlTHUn_JiLmj0wQO9cexM4-dDLzim/view?usp=sharing"
-                                class="btn">Slides</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>Planetary Defense Mission II</h3>
-                        <div class="meta">EASY 聊天室</div>
-                        <div class="meta">EASY Science Chatroom</div>
-
-                        <div class="meta">2025.07.19</div>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1-NwJlDnz4mEfn6GJIt25P-tSZlHLpmXl/view?usp=sharing"
-                                class="btn">Slides</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>Astronomy in Writing </h3>
-                        <div class="meta">臺大天文社天。文學工作坊</div>
-                        <div class="meta">NTUAST Astronomy & Literature Workshop</div>
-                        <div class="meta">2025.05.20</div>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1FhZ6wMOhN4IlARpJHoI7WA6oL4gRv2Hg/view?usp=drive_link"
-                                class="btn">Slides</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>Planetary Defense Mission</h3>
-                        <div class="meta">南山中學科學講座</div>
-                        <div class="meta">Nanshan High School Science Lecture</div>
-                        <div class="meta">2025.05.06</div>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1S8qvv3HN-lVdf-v9c9Vy7tIoj6RF_H9S/view?usp=drive_link"
-                                class="btn">Slides</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>Asteroid in Love</h3>
-                        <div class="meta">北市大天文社社課演講</div>
-                        <div class="meta">UT Astronomy Club Talks</div>
-                        <div class="meta">2024.10.03</div>
-                        <p>Typhoon Day!</p>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1HTyMAJ86pgmJHEDBRuX8zccrXoiiPmTB/view?usp=drive_link"
-                                class="btn">Slides</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>Particle Physics and Cosmology</h3>
-                        <div class="meta">2024 清大天文營 </div>
-                        <div class="meta">2024 NTHU Astro Camp</div>
-                        <div class="meta">2024.08.04</div>
-                        <p>Co-work with 翁俞安綸</p>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1dW5cHhS4R8khdQqRiIXQTyd9IU8-07o8/view?usp=drive_link"
-                                class="btn">Slides</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>Astronomy in Love</h3>
-                        <div class="meta">2024 清大天文營</div>
-                        <div class="meta">2024 NTHU AStro Camp</div>
-                        <div class="meta">2024.08.04</div>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1BcDdZyYzFdjTymL2o-9HgTdC3lw7BCfs/view?usp=drive_link"
-                                class="btn">Slides</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>Science Discussion</h3>
-                        <div class="meta">2024 逐星天文聯合寒訓</div>
-                        <div class="meta">2024 Winter Training for Astronomy Clubs in Hsinchu </div>
-                        <div class="meta">2024.02.05</div>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1xbk5S-XQKk3Uv41pg8vfHh9ZdRcd6oe2/view?usp=drive_link"
-                                class="btn">Slides</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="presentation-card" data-category="conference">
-                    <div class="presentation-content">
-                        <h3>The Multi-Messenger of Universe</h3>
-                        <div class="meta">2024 臺大物理營 </div>
-                        <div class="meta">2024 NTU Physics Camp</div>
-                        <div class="meta">2024.01.30</div>
-                        <div class="presentation-links">
-                            <a href="https://drive.google.com/file/d/1g0R8XkUHdSPTmr1nrcEtbUHXG8rFt3em/view?usp=drive_link"
-                                class="btn">Slides</a>
-                        </div>
-                    </div>
-                </div>
-
+                </section>
             </div>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2025 Hsieh Cheng An. All Rights Reserved.</p>
-                <div class="footer-links">
-                    <a href="index.html">Home</a>
-                    <a href="index.html#about">About</a>
-                    <a href="index.html#research">Research</a>
-                    <a href="index.html#publications">Publications</a>
-                    <a href="index.html#activities">Activities</a>
-                    <a href="index.html#contact">Contact</a>
+        <section class="section contact-band" aria-labelledby="presentation-contact-title">
+            <div class="container contact-grid">
+                <div data-reveal>
+                    <h2 id="presentation-contact-title">Contact me</h2>
+                    <p>For research discussions, astronomy outreach, or public-science events, feel free to get in touch.</p>
                 </div>
-                <p></p>
+                <div class="contact-actions" data-reveal data-reveal-delay="1">
+                    <p class="contact-email"><span>Email:</span> <a href="mailto:didymos65803@gmail.com">didymos65803@gmail.com</a></p>
+                    <a class="button button--ghost" href="https://www.linkedin.com/in/cheng-an-hsieh-0412b1365">LinkedIn</a>
+                    <a class="button button--ghost" href="https://github.com/Didymos65803">GitHub</a>
+                    <a class="button button--ghost" href="https://x.com/didymos65803">Twitter</a>
+                </div>
             </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span data-current-year>2026</span> Cheng-An Hsieh. Research presentations and public talks.</p>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="index.html">Home</a>
+                <a href="index.html#research">Research</a>
+                <a href="index.html#outputs">Publications</a>
+                <a href="https://didymos65803.github.io/blog/">Blog</a>
+            </nav>
         </div>
     </footer>
-
-    <!-- JavaScript -->
-    <script>
-        // Mobile Navigation Toggle
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navMenu = document.querySelector('nav ul');
-
-        menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('show');
-        });
-
-        // Filter Functionality
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const presentationCards = document.querySelectorAll('.presentation-card');
-
-        filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                // Remove active class from all buttons
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-
-                // Add active class to clicked button
-                button.classList.add('active');
-            });
-        });
+</body>
+</html>

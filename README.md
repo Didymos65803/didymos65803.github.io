@@ -1,11 +1,14 @@
-- @Didymos65803 / Andy
-- interested in 🪐 Planetary Science / ⭐Astronomy / 📈Data Science 
-- 🌱 studied at  NTU, Department of Physics, currently learning Physics and Data analysis like ML.
+# Cheng-An Hsieh — Academic Homepage
 
-- 📫 contact: didymos65803@gmail.com
+Static source for [didymos65803.github.io](https://didymos65803.github.io/), an academic research homepage focused on planetary atmospheres, atmospheric chemistry, and exoplanets.
 
+## Structure
 
-<!---
-Didymos65803/Didymos65803 is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
+- `index.html` — research-first homepage
+- `presentations.html` — research presentations and public science talks
+- `styles.css` — shared responsive visual system
+- `site.js` — accessible mobile navigation and current-year handling
+- `images/` — portrait and retained public research imagery
+- `Cheng_An_CV.pdf` — public curriculum vitae
+
+The site intentionally uses plain HTML, CSS, and JavaScript so it remains lightweight and deploys directly through GitHub Pages.
