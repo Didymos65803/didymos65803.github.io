@@ -9,6 +9,7 @@ Static source for [didymos65803.github.io](https://didymos65803.github.io/), an 
 - `styles.css` — shared responsive visual system
 - `site.js` — accessible mobile navigation and current-year handling
 - `images/` — portrait and retained public research imagery
-- `Cheng_An_CV.pdf` — public curriculum vitae
+- `CV.pdf` — public curriculum vitae, also available through the `/CV` redirect in `CV/index.html`
+- `Cheng_An_CV.pdf` — copy of `CV.pdf` for existing links. Update both PDF files together.
 
 The site intentionally uses plain HTML, CSS, and JavaScript so it remains lightweight and deploys directly through GitHub Pages.
